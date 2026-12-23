@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Rúbrica Contacto</title>
+<meta name="description" content="Crea tu tarjeta de contacto digital con Rúbrica.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png"><meta name="theme-color" content="#c8102e"><meta name="apple-mobile-web-app-title" content="Rúbrica">
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(fuente.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#181314);--ink:light-dark(#1b1214,#f8eeee);--mut:light-dark(#66575a,#bba9ac);--line:light-dark(#d9cdcf,#4a3c3f);--red:#c8102e;--soft:light-dark(#f6eeef,#251c1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:700}h2{font-size:24px;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}[hidden]{display:none!important}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--red);color:#fff;padding-block:24px 150px}.top b{font-size:18px}.top h1{margin:22px 0 8px;max-width:15em}.top p{max-width:36em}
+.main{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px 56px;margin-top:-120px;padding-bottom:56px;align-items:start}
+.seg{display:flex;gap:4px;background:#1b1214;padding:4px;border-radius:12px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;color:#fff;border-radius:9px;font-weight:600}.seg [aria-pressed=true]{background:#fff;color:#1b1214}
+.phone{background:#1b1214;border-radius:40px;padding:10px;box-shadow:0 14px 34px #0004}
+.scr{border-radius:31px;overflow:hidden;background:#fff;color:#1b1214;min-height:530px;padding-bottom:22px}
+.cov{height:118px;background:var(--c)}
+.ph{width:104px;height:104px;border-radius:50%;margin:-56px auto 12px;border:5px solid #fff;background:#1b1214 center/cover;color:#fff;display:grid;place-items:center;font-size:36px;font-weight:700}
+.who{text-align:center;padding-inline:20px;overflow-wrap:anywhere}.who h2{font-size:26px}.who p{margin-top:6px;color:#594a4d}
+.acts{display:grid;gap:9px;padding:18px 20px 0}.acts>button,.acts a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:600;text-decoration:none;border:1.5px solid #1b1214;background:#fff;color:#1b1214;text-align:center}
+.acts .p{background:var(--c);border-color:var(--c);color:var(--t)}
+.card{aspect-ratio:85.6/54;border-radius:15px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 0 0 3px #fff,0 10px 24px #0006;margin-bottom:16px;overflow:hidden;overflow-wrap:anywhere}
+.card strong{font-size:25px;line-height:1.05;display:block}.card.f{background:var(--c);color:var(--t)}.card.b{background:#fff;color:#1b1214;flex-direction:row;align-items:center;gap:16px}
+.card.n{background:#1b1214;color:#fff;border-bottom:16px solid var(--c)}.card.w{background:#fff;color:#1b1214;border-left:26px solid var(--c)}
+.qr{width:56%;flex:none}.qr svg{display:block;width:100%;height:auto}
+.sheet{background:var(--bg);border-radius:20px;padding:26px clamp(16px,3vw,32px);box-shadow:0 0 0 1px var(--line)}
+fieldset{border:0;padding:0;margin:0 0 30px}legend{font-size:22px;font-weight:700;padding:0;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+label{display:block;font-weight:500;font-size:15px}input:not([type=radio]):not([type=color]),textarea,select{display:block;width:100%;min-height:46px;margin-top:5px;padding:9px 12px;font-size:16px;font-weight:400;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--line)}.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.opt{border:1.5px solid var(--line);background:none;border-radius:10px;padding:0 18px;font-weight:600}.opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) 44px;gap:8px;margin-bottom:8px}.lk button{border:0;background:var(--soft);border-radius:10px;margin-top:5px;font-size:20px}
+.go{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;background:var(--red);color:#fff;border-radius:12px;font-weight:700;text-decoration:none}
+.note{color:var(--mut);font-size:15px;margin-top:10px}#msg{min-height:24px;font-weight:600;margin-top:10px}
+.v .top,.v .sheet,.v .seg,.v #tarjeta{display:none}.v .main{display:block;margin:0;padding-block:24px}.v .pv{max-width:400px;margin:auto}.v{background:var(--red)}.v #msg,.v .own{color:#fff;text-align:center}.own{display:none;font-size:14px;margin-top:16px}.v .own{display:block}
+#url{font-size:14px}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}.pv{max-width:360px;width:100%;margin:auto}}
+</style>
+<header class="top"><div class="in"><b>Rúbrica</b><h1>Tu contacto, en un toque</h1><p>Completa tus datos, mira cómo queda y pide tu tarjeta.</p><button class="opt" id="ins" style="margin-top:14px;border-color:#fff">Instalar la app</button><p id="insT" role="status" style="margin-top:10px"></p></div></header>
+<main class="in main">
+<section class="pv" aria-label="Vista previa">
+<div class="seg"><button id="vP" aria-pressed="true">Perfil</button><button id="vT" aria-pressed="false">Tarjeta</button></div>
+<div id="perfil" class="phone"><div class="scr"><div class="cov"></div><div class="ph" id="foto"></div><div class="who"><h2 id="oN"></h2><p id="oC"></p><p id="oB"></p></div><div class="acts"><button class="p" id="save">Guardar contacto</button><div id="links" style="display:contents"></div></div></div></div>
+<div id="tarjeta" hidden><div class="card" id="front"><span id="tE"></span><div><strong id="tN"></strong><span id="tC"></span></div></div><div class="seg" style="margin-top:4px"><button id="qV" aria-pressed="true">QR guarda contacto</button><button id="qL" aria-pressed="false">QR abre perfil</button></div><div class="card b"><div class="qr" id="qr"></div><span>Acerca tu celular o escanea el código</span></div><p class="note" id="qN"></p></div>
+<p id="msg" role="status"></p><p class="own">Datos ingresados por el titular de la tarjeta.</p>
+</section>
+<form class="sheet" id="f">
+<fieldset><legend>Tus datos</legend><div class="row" style="margin-bottom:14px"><label id="pL" style="flex:1 1 210px" hidden>Persona en este equipo<select id="pS"></select></label><button type="button" class="opt" id="pN" style="align-self:flex-end">Agregar otra persona</button></div><div class="g">
+<label>Nombre<input id="nombre" maxlength="50" autocomplete="name"></label><label>Cargo u oficio<input id="cargo" maxlength="50"></label>
+<label>Empresa<input id="empresa" maxlength="50"></label><label>WhatsApp<input id="fono" type="tel" maxlength="20"></label>
+<label>Correo<input id="correo" type="email" maxlength="80"></label><label>Foto o logo<input id="img" type="file" accept="image/*"></label></div>
+<label style="margin-top:14px">Descripción breve<textarea id="bio" rows="2" maxlength="140"></textarea></label></fieldset>
+<fieldset><legend>Tus enlaces</legend><div id="ed"></div><button type="button" class="opt" id="add">Agregar enlace</button></fieldset>
+<fieldset><legend>Color y diseño</legend><div class="row" id="cols"></div><div class="row" id="dis" style="margin-top:16px"></div></fieldset>
+<fieldset><legend>Enlace para tu chip NFC</legend><label>Tu enlace lleva los datos adentro<input id="url" readonly></label><div class="row" style="margin-top:12px"><button type="button" class="opt" id="cu">Copiar enlace</button><a class="opt" id="tst" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none">Probar enlace</a><button type="button" class="opt" id="nfc" hidden>Grabar chip</button></div><p class="note" id="cap"></p><p class="note" id="nM" role="status"></p></fieldset>
+<fieldset id="dF" hidden><legend>Google Drive</legend><p class="note" style="margin:0 0 12px">Conecta tu cuenta y tus datos se guardan solos en la carpeta Rúbrica Contacto de tu Drive. La app solo puede ver los archivos que ella crea. <a href="privacidad.html" style="color:inherit">Privacidad</a></p><div class="row"><button type="button" class="opt" id="dB">Conectar con Google Drive</button><button type="button" class="opt" id="dX" hidden>Desconectar</button></div><p class="note" id="dA" style="overflow-wrap:anywhere"></p><p class="note" id="dM" role="status"></p></fieldset>
+<fieldset><legend>Respaldo</legend><p class="note" style="margin:0 0 12px">Tus datos se guardan en este equipo. Guarda una copia en iCloud, Google Drive o archivos para no perderlos.</p><div class="row"><button type="button" class="opt" id="bk">Respaldar</button><button type="button" class="opt" id="rs">Restaurar</button><input type="file" id="rf" accept=".txt,.json,text/plain" hidden></div><p class="note" id="bM" role="status"></p></fieldset>
+<fieldset style="margin:0"><legend>Pide tu tarjeta</legend><div class="g"><label>Cantidad<input id="cant" type="number" min="1" max="500"></label><label>Formato<select id="fmt"><option>Tarjeta NFC + QR</option><option>Solo tarjeta con QR</option><option>Tarjeta + polera con QR</option><option>Soporte de mesa para local</option></select></label></div>
+<div class="row" style="margin-top:16px"><a class="go" id="wa" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a><button type="button" class="opt" id="copy">Copiar pedido</button><button type="button" class="opt" id="clr">Borrar mis datos</button></div>
+<p class="note">Te respondemos con el precio antes de fabricar. Tu foto se manda aparte en el chat. Rúbrica recibe tus datos solo cuando envías el pedido.</p></fieldset>
+</form></main>
+<script src="qrcode.js"></script>
+<script>{
+const WSP='56965506187',KEY='rubrica-contacto-1',$=i=>document.getElementById(i),T=['nombre','cargo','empresa','fono','correo','bio','cant','fmt'];
+const COL=['#c8102e','#1746a2','#f2a900','#6b2d73','#e85d1f','#1b1214'],DIS=[['f','Color pleno'],['n','Negra'],['w','Blanca']];
+const blank={nombre:'',cargo:'',empresa:'',fono:'',correo:'',bio:'',cant:'1',fmt:'Tarjeta NFC + QR',links:[],c:COL[0],d:'f',img:''};
+let S={...blank,links:[]},V=false,qk='v',ip=null,id=KEY,mute=false;
+const url=u=>{u=(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href:''}catch{return''}};
+const dig=()=>{const n=S.fono.replace(/\D/g,'');return/^9\d{8}$/.test(n)?'56'+n:n},lum=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return(r*299+g*587+b*114)/1000};
+const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1');
+const vcf=()=>{const p=S.nombre.trim().split(/\s+/),l=S.links.map(x=>url(x.u)).find(Boolean);return['BEGIN:VCARD','VERSION:3.0','N:'+esc(p.slice(1).join(' '))+';'+esc(p[0]||'')+';;;','FN:'+esc(S.nombre||S.empresa||'Contacto'),S.empresa&&'ORG:'+esc(S.empresa),S.cargo&&'TITLE:'+esc(S.cargo),dig()&&'TEL;TYPE=CELL:+'+dig(),S.correo&&'EMAIL:'+esc(S.correo),l&&'URL:'+l,'END:VCARD'].filter(Boolean).join('\r\n')};
+const order=()=>['Hola Rúbrica, quiero pedir mi tarjeta:','','Formato: '+S.fmt,'Cantidad: '+S.cant,'Nombre: '+S.nombre,'Cargo: '+S.cargo,'Empresa: '+S.empresa,'WhatsApp: '+S.fono,'Correo: '+S.correo,'Descripción: '+S.bio,...S.links.filter(l=>l.u).map(l=>(l.n||'Enlace')+': '+l.u),'Color: '+S.c,'Diseño: '+DIS.find(d=>d[0]===S.d)[1],'QR: '+(qk==='v'?'guarda contacto':'abre perfil'),'Chip: '+(size(need(chip()))||'no cabe, acortar datos'),'Enlace del chip: '+chip()].join('\n');
+const b64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const un64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const chip=()=>location.origin+location.pathname.replace(/index\.html$/,'')+'#'+b64(['1',Math.max(0,COL.indexOf(S.c)),S.nombre,S.cargo,S.empresa,S.fono,S.correo,S.bio,...S.links.filter(l=>url(l.u)).flatMap(l=>[l.n,l.u.trim().replace(/^https:\/\//i,'')])].join('\x1f'));
+const unchip=h=>{const p=un64(h).split('\x1f');if(p[0]!=='1'||p.length<8)throw 0;const L=[];for(let i=8;i+1<p.length&&L.length<8;i+=2)L.push({n:p[i],u:p[i+1]});return{...blank,c:COL[p[1]]||COL[0],nombre:p[2],cargo:p[3],empresa:p[4],fono:p[5],correo:p[6],bio:p[7],links:L}};
+const need=u=>u.length+2,size=n=>n<=144?'NTAG213':n<=496?'NTAG215':n<=872?'NTAG216':'';
+const clean=o=>{const r={...blank,links:[]};T.forEach(k=>{if(typeof o?.[k]==='string')r[k]=o[k].slice(0,140)});if(Array.isArray(o?.links))r.links=o.links.slice(0,8).map(l=>({n:String(l?.n??''),u:String(l?.u??'')}));if(COL.includes(o?.c))r.c=o.c;if(DIS.some(d=>d[0]===o?.d))r.d=o.d;if(/^data:image\/jpeg;base64,[\w+/=]+$/.test(o?.img))r.img=o.img;return r};
+// Cada persona del equipo tiene su propia clave: KEY para la primera y KEY:<n> para las demás.
+const ids=()=>Object.keys(localStorage).filter(k=>k===KEY||k.startsWith(KEY+':')).sort();
+const load=k=>{id=k;S={...blank,links:[]};try{S=clean(JSON.parse(localStorage.getItem(k)))}catch{}};
+const pick=k=>{load(k);try{localStorage.setItem(KEY+'-activo',k)}catch{}$('img').value='';$('bM').textContent=$('nM').textContent='';say('');fill();dopen()};
+const people=()=>{let L=[];try{L=ids()}catch{}$('pL').hidden=L.length<2;$('pS').replaceChildren(...L.map((k,i)=>{let n='';try{n=k===id?S.nombre:JSON.parse(localStorage.getItem(k)).nombre}catch{}return new Option(n||'Persona '+(i+1)+' (sin nombre)',k,false,k===id)}))};
+const say=t=>$('msg').textContent=t;
+function draw(){
+ for(const e of[$('perfil'),$('tarjeta')]){e.style.setProperty('--c',S.c);e.style.setProperty('--t',lum(S.c)>140?'#1b1214':'#fff')}
+ const cg=[S.cargo,S.empresa].filter(Boolean).join(' en ');
+ $('oN').textContent=$('tN').textContent=S.nombre||'Tu nombre';$('oC').textContent=cg;$('oB').textContent=S.bio;$('tC').textContent=S.cargo;$('tE').textContent=S.empresa;
+ $('foto').style.backgroundImage=S.img?`url(${S.img})`:'';$('foto').textContent=S.img?'':(S.nombre||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+ $('front').className='card '+S.d;
+ const L=[];if(dig())L.push(['WhatsApp','https://wa.me/'+dig()]);S.links.forEach(l=>{const u=url(l.u);if(u)L.push([l.n||'Enlace',u])});
+ $('links').replaceChildren(...L.map(([n,u])=>{const a=document.createElement('a');a.textContent=n;a.href=u;a.target='_blank';a.rel='noopener';return a}));
+ try{qrcode.stringToBytes=s=>[...new TextEncoder().encode(s)];const q=qrcode(0,'L');q.addData(qk==='v'?vcf():chip());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true})}catch{$('qr').textContent='No se pudo crear el QR'}
+ if(V)return;
+ const u=chip(),n=need(u),z=size(n);$('url').value=u;$('tst').href=u;$('cap').textContent=z?'Ocupa '+n+' bytes. Necesita un chip '+z+(z==='NTAG216'?'.':' o mayor.')+' La foto no se incluye.':'Ocupa '+n+' bytes y no cabe en un chip. Acorta la descripción o quita enlaces.';$('nfc').disabled=!z;
+ $('qN').textContent=qk==='v'?'Guarda el contacto directo, incluso sin internet.':'Abre tu perfil con tus enlaces. Necesita internet.';$('qV').setAttribute('aria-pressed',qk==='v');$('qL').setAttribute('aria-pressed',qk!=='v');
+ $('wa').href='https://wa.me/'+WSP+'?text='+encodeURIComponent(order());
+ document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.c));document.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.d));
+ if(!mute)try{const j=JSON.stringify(S);if(localStorage.getItem(id)!==j){localStorage.setItem(id,j);touch()}}catch{say('Este navegador no está guardando tus datos. Haz un respaldo.')}
+ people();
+}
+function rows(){$('ed').replaceChildren(...S.links.map((l,i)=>{const r=document.createElement('div');r.className='lk';for(const[k,p]of[['n','Nombre'],['u','instagram.com/tu_cuenta']]){const e=document.createElement('input');e.id='l'+k+i;e.placeholder=p;e.setAttribute('aria-label',(k==='n'?'Nombre':'Dirección')+' del enlace '+(i+1));e.value=l[k];e.oninput=()=>{l[k]=e.value;draw()};r.append(e)}const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Quitar enlace '+(i+1));b.onclick=()=>{S.links.splice(i,1);rows();draw()};r.append(b);return r}));$('add').hidden=S.links.length>7}
+function fill(){T.forEach(k=>$(k).value=S[k]);rows();draw()}
+$('cols').innerHTML=COL.map((c,i)=>`<button type="button" class="sw" data-c="${c}" style="background:${c}" aria-label="Color ${i+1}"></button>`).join('');
+$('dis').innerHTML=DIS.map(d=>`<button type="button" class="opt" data-d="${d[0]}">${d[1]}</button>`).join('');
+$('cols').onclick=e=>{const c=e.target.dataset.c;if(c){S.c=c;draw()}};
+const view=t=>{$('perfil').hidden=t;$('tarjeta').hidden=!t;$('vP').setAttribute('aria-pressed',!t);$('vT').setAttribute('aria-pressed',t);say('')};
+$('dis').onclick=e=>{const d=e.target.dataset.d;if(d){S.d=d;view(true);draw()}};
+$('vP').onclick=()=>view(false);$('vT').onclick=()=>view(true);
+T.forEach(k=>$(k).addEventListener('input',()=>{S[k]=$(k).value;draw()}));
+$('f').onsubmit=e=>e.preventDefault();
+$('add').onclick=()=>{S.links.push({n:'',u:''});rows();$('ln'+(S.links.length-1)).focus()};
+$('clr').onclick=()=>{if(!confirm('¿Borrar de este equipo los datos de '+(S.nombre||'esta persona')+'?'+(dst(id).on?' La copia en tu Google Drive no se borra.':'')))return;try{localStorage.removeItem(id);localStorage.removeItem(dk(id));drop(id);pick(ids()[0]||KEY)}catch{S={...blank,links:[]};fill()}$('nombre').focus()};
+$('pS').onchange=()=>pick($('pS').value);
+$('pN').onclick=()=>{pick(KEY+':'+Date.now());$('nombre').focus()};
+// Otra pestaña cambió a esta misma persona: se muestra lo último y no se pisa.
+addEventListener('storage',e=>{if(V)return;if(e.key===id&&e.newValue){load(id);mute=true;fill();mute=false}else if(e.key===null||(e.key===id&&!e.newValue)){load(ids()[0]||KEY);mute=true;fill();mute=false}else people()});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(order());$('copy').textContent='Pedido copiado'}catch{$('copy').textContent='No se pudo copiar'}setTimeout(()=>$('copy').textContent='Copiar pedido',2000)};
+$('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const n=260,c=document.createElement('canvas'),m=Math.min(i.width,i.height);c.width=c.height=n;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n,n);x.drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,n,n);S.img=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(u);view(false);draw()};i.onerror=()=>say('No se pudo leer esa imagen. Prueba con JPG o PNG.');i.src=u};
+const file=(n,t,d)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:t}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+$('save').onclick=()=>{file('contacto.vcf','text/vcard;charset=utf-8',vcf());say('Abre el archivo para guardar el contacto.')};
+$('qV').onclick=()=>{qk='v';draw()};$('qL').onclick=()=>{qk='l';draw()};
+$('wa').onclick=e=>{if(!S.nombre.trim()||!dig()){e.preventDefault();const x=$(S.nombre.trim()?'fono':'nombre');x.focus();say('Falta tu '+(S.nombre.trim()?'WhatsApp':'nombre')+' para enviar el pedido.')}};
+$('cu').onclick=async()=>{try{await navigator.clipboard.writeText(chip());$('nM').textContent='Enlace copiado.'}catch{$('url').select();$('nM').textContent='Copia el enlace seleccionado.'}};
+if('NDEFReader'in window)$('nfc').hidden=false;
+$('nfc').onclick=async()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);$('nfc').disabled=true;$('nM').textContent='Acerca la tarjeta a la parte trasera del celular.';try{await new NDEFReader().write({records:[{recordType:'url',data:chip()}]},{signal:c.signal});$('nM').textContent='Chip grabado. Pruébalo con otro celular.'}catch(e){$('nM').textContent=e.name==='AbortError'?'No se detectó la tarjeta. Inténtalo de nuevo.':e.name==='NotAllowedError'?'Falta el permiso de NFC.':'No se pudo grabar. Revisa que el NFC esté activo y que el chip tenga espacio y no esté bloqueado.'}clearTimeout(t);$('nfc').disabled=false};
+$('bk').onclick=async()=>{const d=JSON.stringify({app:KEY,datos:S}),n='rubrica-respaldo'+(slug(S.nombre)?'-'+slug(S.nombre):'')+'.txt',f=new File([d],n,{type:'text/plain'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});$('bM').textContent='Listo. Confirma que el archivo quedó donde lo guardaste.';return}catch(e){if(e.name==='AbortError')return}}file(n,'text/plain',d);$('bM').textContent='Respaldo descargado. Súbelo a tu nube.'};
+$('rs').onclick=()=>$('rf').click();
+$('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!==KEY)throw 0;if(S.nombre&&!confirm('¿Reemplazar los datos actuales por los del respaldo?'))return;S=clean(o.datos);fill();$('bM').textContent='Datos restaurados.'}catch{$('bM').textContent='Ese archivo no es un respaldo de esta app.'}};
+const solo=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('ins').hidden=!!solo;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e});addEventListener('appinstalled',()=>{$('ins').hidden=true;$('insT').textContent='App instalada.'});
+$('ins').onclick=async()=>{if(ip){ip.prompt();ip=null;return}$('insT').textContent=ios?'En Safari, toca Compartir y luego Agregar a inicio. Instálala antes de llenar tus datos.':'Abre el menú del navegador (Chrome o Edge) y elige Instalar app.'};
+// --- Google Drive del cliente ---
+// GID es el identificador público de Google Cloud. Vacío = la función queda oculta.
+// Se usa redirección, no ventana emergente, para que también funcione como app instalada.
+const GID='',SC='https://www.googleapis.com/auth/drive.file',API='https://www.googleapis.com/',HOME=location.origin+location.pathname.replace(/index\.html$/,'');
+const dk=k=>KEY+'-drive:'+k,dst=k=>{try{return JSON.parse(localStorage.getItem(dk(k)))||{}}catch{return{}}},dset=(k,o)=>{try{localStorage.setItem(dk(k),JSON.stringify({...dst(k),...o}))}catch{}};
+const tok=k=>{try{const t=JSON.parse(sessionStorage.getItem(dk(k)));return t&&t.x>Date.now()?t.t:''}catch{return''}},drop=k=>{try{sessionStorage.removeItem(dk(k))}catch{}};
+const slug=n=>(n||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').toLowerCase();
+let tm=0,busy=false,again=false;
+const dui=t=>{if(!GID)return;$('dF').hidden=false;const s=dst(id),ok=s.on&&tok(id);$('dB').hidden=!!ok;$('dB').textContent=s.on?'Volver a conectar':'Conectar con Google Drive';$('dX').hidden=!s.on;$('dA').textContent=s.on&&s.mail?'Cuenta: '+s.mail:'';
+ $('dM').textContent=t||(!s.on?'':ok?(s.dirty?'Guardando en tu Drive…':'Tus datos están guardados en tu Drive.'):navigator.onLine?(s.dirty?'Tienes cambios guardados solo en este equipo. Toca Volver a conectar para subirlos.':'Toca Volver a conectar para seguir guardando en tu Drive.'):'Sin internet. Tus cambios quedan en este equipo y se suben al volver a abrir.')};
+const go=silent=>{const s=dst(id),st=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+ try{sessionStorage.setItem(KEY+'-estado',JSON.stringify({st,k:id}))}catch{return dui('Este navegador no permite conectar con Google.')}
+ if(silent)dset(id,{pend:true});
+ const q=new URLSearchParams({client_id:GID,redirect_uri:HOME,response_type:'token',scope:SC,state:st});if(s.mail)q.set('login_hint',s.mail);if(silent)q.set('prompt','none');else if(!s.on)q.set('prompt','select_account');
+ location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+q)};
+const api=async(k,p,o={})=>{const r=await fetch(API+p,{...o,headers:{...o.headers,Authorization:'Bearer '+tok(k)}});if(r.status===401)drop(k);if(!r.ok)throw Object.assign(Error('drive'),{s:r.status});return r};
+const list=async(k,v)=>(await(await api(k,'drive/v3/files?'+new URLSearchParams({q:`trashed=false and appProperties has {key='rubrica' and value='${v}'}`,orderBy:'modifiedTime desc',fields:'files(id,name,modifiedTime)',pageSize:'50'}))).json()).files||[];
+const read=async(k,f)=>{const o=await(await api(k,'drive/v3/files/'+f+'?alt=media')).json();if(o.app!==KEY)throw Error('formato');return clean(o.datos)};
+const put=async(k,f,txt)=>{const d=JSON.parse(txt),m={name:'rubrica-'+(slug(d.nombre)||'sin-nombre')+'.json',mimeType:'application/json',appProperties:{rubrica:'datos'}};
+ if(!f){const c=await list(k,'carpeta');m.parents=[c[0]?.id||(await(await api(k,'drive/v3/files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Rúbrica Contacto',mimeType:'application/vnd.google-apps.folder',appProperties:{rubrica:'carpeta'}})})).json()).id]}
+ const b='rubrica'+Date.now(),body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(m)}\r\n--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({app:KEY,datos:d})}\r\n--${b}--`;
+ return(await api(k,'upload/drive/v3/files'+(f?'/'+f:'')+'?uploadType=multipart&fields=id,modifiedTime',{method:f?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body})).json()};
+const apply=(k,d,f)=>{localStorage.setItem(k,JSON.stringify(d));dset(k,{fid:f.id,mt:f.modifiedTime,dirty:false});if(id===k){S=d;mute=true;fill();mute=false}else people()};
+// Compara equipo y Drive: sube, baja o pregunta si ambos cambiaron.
+const step=async k=>{let s=dst(k),f=null;
+ if(s.fid)try{f=await(await api(k,'drive/v3/files/'+s.fid+'?fields=id,modifiedTime,trashed')).json();if(f.trashed)f=null}catch(e){if(e.s!==404)throw e}
+ if(f&&f.modifiedTime!==s.mt){const d=await read(k,f.id);if(!dst(k).dirty||confirm('Los datos de '+(d.nombre||'esta persona')+' cambiaron en otro equipo. ¿Usar los de Google Drive? Si cancelas, se conservan los de este equipo.'))return apply(k,d,f)}
+ else if(f&&!s.dirty)return;
+ const txt=localStorage.getItem(k);if(!txt||!dst(k).on)return;
+ const n=await put(k,f?.id,txt);if(dst(k).on)dset(k,{fid:n.id,mt:n.modifiedTime,dirty:localStorage.getItem(k)!==txt})};
+const sync=async()=>{clearTimeout(tm);if(busy){again=true;return}const k=id;if(!dst(k).on||!tok(k))return dui();busy=true;dui('Guardando en tu Drive…');let m='';
+ try{await step(k)}catch(e){m=e.s===401?'':!navigator.onLine||!e.s?'No hay conexión con Google Drive. Tus cambios quedan en este equipo.':e.s===403?'Google Drive no aceptó el guardado. Revisa que tengas espacio y permiso.':'No se pudo guardar en Drive. Tus cambios quedan en este equipo.'}
+ busy=false;if(again||id!==k||(!m&&dst(k).dirty&&tok(k))){again=false;return sync()}dui(m)};
+const touch=()=>{if(GID&&dst(id).on){dset(id,{dirty:true});clearTimeout(tm);tm=setTimeout(sync,2000);dui()}};
+// Primera conexión, o cambio de cuenta: busca datos ya guardados en ese Drive.
+const link=async k=>{const mail=(await(await api(k,'drive/v3/about?fields=user(emailAddress)')).json()).user?.emailAddress||'',s=dst(k);
+ if(s.on&&s.fid&&s.mail===mail)return;
+ const used=ids().filter(x=>x!==k).map(x=>dst(x).fid),L=(await list(k,'datos')).filter(f=>!used.includes(f.id));
+ let me=null;try{me=clean(JSON.parse(localStorage.getItem(k)))}catch{}
+ const empty=!me||!(T.some(t=>!['cant','fmt'].includes(t)&&me[t].trim())||me.links.length||me.img),base={on:true,mail,fid:'',mt:'',dirty:true,need:false,pend:false};
+ if(empty&&L.length){let i=0;for(const f of L){const d=await read(k,f.id),x=i?KEY+':'+(Date.now()+i):k;dset(x,base);if(i){const t=sessionStorage.getItem(dk(k));if(t)sessionStorage.setItem(dk(x),t)}apply(x,d,f);i++}return}
+ for(const f of L){const d=await read(k,f.id);if(slug(d.nombre)&&slug(d.nombre)===slug(me.nombre)){dset(k,base);if(confirm('Tu Google Drive ya tiene datos de '+d.nombre+'. ¿Usarlos en este equipo? Si cancelas, se guardan los de este equipo en su lugar.'))apply(k,d,f);else dset(k,{fid:f.id,mt:f.modifiedTime});return}}
+ dset(k,base)};
+// Al abrir: con permiso vigente sincroniza; si no, lo renueva sin preguntar. Si Google pide intervenir, espera al botón.
+const dopen=()=>{if(!GID)return;const s=dst(id);if(!s.on)return dui();if(tok(id))return sync();if(s.pend)dset(id,{pend:false,need:true});if(dst(id).need||!navigator.onLine)return dui();go(true)};
+const back=async(p,w)=>{if(!w||w.st!==p.get('state'))return dui('No se pudo confirmar la conexión con Google. Inténtalo de nuevo.');
+ const k=w.k;if(id!==k&&ids().includes(k)){load(k);fill()}
+ if(dst(k).on)dset(k,{pend:false,need:false});
+ const er=p.get('error');if(er||!(p.get('scope')||'').split(' ').includes(SC)){if(dst(k).on)dset(k,{need:true});return dui(dst(k).on&&/_required$/.test(er||'')?'':er==='access_denied'||!er?'No diste permiso a Google Drive. Tus datos siguen en este equipo.':'Google no pudo conectar. Inténtalo de nuevo.')}
+ sessionStorage.setItem(dk(k),JSON.stringify({t:p.get('access_token'),x:Date.now()+(Number(p.get('expires_in'))-60)*1000}));dui('Conectando con tu Drive…');
+ try{await link(k)}catch{return dui('No se pudo leer tu Drive. Tus datos siguen en este equipo.')}
+ await sync()};
+$('dB').onclick=()=>navigator.onLine?go(false):dui('Necesitas internet para conectar con Google.');
+$('dX').onclick=()=>{if(!confirm('¿Dejar de guardar en Google Drive desde este equipo? La copia que ya está en tu Drive no se borra.'))return;localStorage.removeItem(dk(id));drop(id);dui('Desconectado. Tus datos siguen en este equipo.')};
+document.addEventListener('visibilitychange',()=>{if(!V&&GID&&document.visibilityState==='visible'&&dst(id).on)dopen()});
+addEventListener('online',()=>{if(!V&&GID&&dst(id).on)dopen()});
+addEventListener('hashchange',()=>location.reload());
+// La respuesta de Google llega tras el #, igual que los perfiles: se separa y se quita de la dirección.
+let ret=null,wait=null;if(/(^#|&)state=/.test(location.hash)){ret=new URLSearchParams(location.hash.slice(1));history.replaceState(null,'',HOME);try{wait=JSON.parse(sessionStorage.getItem(KEY+'-estado'));sessionStorage.removeItem(KEY+'-estado')}catch{}}
+if(location.hash.length>1){try{S=unchip(location.hash.slice(1));V=true;document.body.classList.add('v');document.title=S.nombre||'Contacto'}catch{say('Este enlace está incompleto o dañado.')}}
+if(V)draw();else{try{const L=ids(),a=localStorage.getItem(KEY+'-activo');load(L.includes(a)?a:L[0]||KEY)}catch{}fill();navigator.storage?.persist?.().catch(()=>{});if(ret)back(ret,wait);else dopen()}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
