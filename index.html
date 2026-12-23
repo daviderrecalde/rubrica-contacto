@@ -3,7 +3,7 @@
 <title>Rúbrica Contacto</title>
 <meta name="description" content="Crea tu tarjeta de contacto digital con Rúbrica.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png"><meta name="theme-color" content="#c8102e"><meta name="apple-mobile-web-app-title" content="Rúbrica">
+<link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png"><meta name="theme-color" content="#c8102e">
 <style>
 @font-face{font-family:"Familjen Grotesk";src:url(fuente.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181314);--ink:light-dark(#1b1214,#f8eeee);--mut:light-dark(#66575a,#bba9ac);--line:light-dark(#d9cdcf,#4a3c3f);--red:#c8102e;--soft:light-dark(#f6eeef,#251c1e)}
@@ -45,7 +45,7 @@ label{display:block;font-weight:500;font-size:15px}input:not([type=radio]):not([
 #url{font-size:14px}
 @media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}.pv{max-width:360px;width:100%;margin:auto}}
 </style>
-<header class="top"><div class="in"><b>Rúbrica</b><h1>Tu contacto, en un toque</h1><p>Completa tus datos, mira cómo queda y pide tu tarjeta.</p><button class="opt" id="ins" style="margin-top:14px;border-color:#fff">Instalar la app</button><p id="insT" role="status" style="margin-top:10px"></p></div></header>
+<header class="top"><div class="in"><b>Rúbrica</b><h1>Tu contacto, en un toque</h1><p>Completa tus datos, mira cómo queda y pide tu tarjeta.</p></div></header>
 <main class="in main">
 <section class="pv" aria-label="Vista previa">
 <div class="seg"><button id="vP" aria-pressed="true">Perfil</button><button id="vT" aria-pressed="false">Tarjeta</button></div>
@@ -73,7 +73,7 @@ label{display:block;font-weight:500;font-size:15px}input:not([type=radio]):not([
 const WSP='56965506187',KEY='rubrica-contacto-1',$=i=>document.getElementById(i),T=['nombre','cargo','empresa','fono','correo','bio','cant','fmt'];
 const COL=['#c8102e','#1746a2','#f2a900','#6b2d73','#e85d1f','#1b1214'],DIS=[['f','Color pleno'],['n','Negra'],['w','Blanca']];
 const blank={nombre:'',cargo:'',empresa:'',fono:'',correo:'',bio:'',cant:'1',fmt:'Tarjeta NFC + QR',links:[],c:COL[0],d:'f',img:''};
-let S={...blank,links:[]},V=false,qk='v',ip=null,id=KEY,mute=false;
+let S={...blank,links:[]},V=false,qk='v',id=KEY,mute=false;
 const url=u=>{u=(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)&&x.hostname.includes('.')?x.href:''}catch{return''}};
 const dig=()=>{const n=S.fono.replace(/\D/g,'');return/^9\d{8}$/.test(n)?'56'+n:n},lum=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return(r*299+g*587+b*114)/1000};
 const esc=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1');
@@ -135,13 +135,10 @@ if('NDEFReader'in window)$('nfc').hidden=false;
 $('nfc').onclick=async()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);$('nfc').disabled=true;$('nM').textContent='Acerca la tarjeta a la parte trasera del celular.';try{await new NDEFReader().write({records:[{recordType:'url',data:chip()}]},{signal:c.signal});$('nM').textContent='Chip grabado. Pruébalo con otro celular.'}catch(e){$('nM').textContent=e.name==='AbortError'?'No se detectó la tarjeta. Inténtalo de nuevo.':e.name==='NotAllowedError'?'Falta el permiso de NFC.':'No se pudo grabar. Revisa que el NFC esté activo y que el chip tenga espacio y no esté bloqueado.'}clearTimeout(t);$('nfc').disabled=false};
 $('bk').onclick=async()=>{const d=JSON.stringify({app:KEY,datos:S}),n='rubrica-respaldo'+(slug(S.nombre)?'-'+slug(S.nombre):'')+'.txt',f=new File([d],n,{type:'text/plain'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});$('bM').textContent='Listo. Confirma que el archivo quedó donde lo guardaste.';return}catch(e){if(e.name==='AbortError')return}}file(n,'text/plain',d);$('bM').textContent='Respaldo descargado. Súbelo a tu nube.'};
 $('rs').onclick=()=>$('rf').click();
-$('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!==KEY)throw 0;if(S.nombre&&!confirm('¿Reemplazar los datos actuales por los del respaldo?'))return;S=clean(o.datos);fill();$('bM').textContent='Datos restaurados.'}catch{$('bM').textContent='Ese archivo no es un respaldo de esta app.'}};
-const solo=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-$('ins').hidden=!!solo;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e});addEventListener('appinstalled',()=>{$('ins').hidden=true;$('insT').textContent='App instalada.'});
-$('ins').onclick=async()=>{if(ip){ip.prompt();ip=null;return}$('insT').textContent=ios?'En Safari, toca Compartir y luego Agregar a inicio. Instálala antes de llenar tus datos.':'Abre el menú del navegador (Chrome o Edge) y elige Instalar app.'};
+$('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!==KEY)throw 0;if(S.nombre&&!confirm('¿Reemplazar los datos actuales por los del respaldo?'))return;S=clean(o.datos);fill();$('bM').textContent='Datos restaurados.'}catch{$('bM').textContent='Ese archivo no es un respaldo de Rúbrica.'}};
 // --- Google Drive del cliente ---
 // GID es el identificador público de Google Cloud. Vacío = la función queda oculta.
-// Se usa redirección, no ventana emergente, para que también funcione como app instalada.
+// Se usa redirección, no ventana emergente, porque los teléfonos suelen bloquearlas.
 const GID='',SC='https://www.googleapis.com/auth/drive.file',API='https://www.googleapis.com/',HOME=location.origin+location.pathname.replace(/index\.html$/,'');
 const dk=k=>KEY+'-drive:'+k,dst=k=>{try{return JSON.parse(localStorage.getItem(dk(k)))||{}}catch{return{}}},dset=(k,o)=>{try{localStorage.setItem(dk(k),JSON.stringify({...dst(k),...o}))}catch{}};
 const tok=k=>{try{const t=JSON.parse(sessionStorage.getItem(dk(k)));return t&&t.x>Date.now()?t.t:''}catch{return''}},drop=k=>{try{sessionStorage.removeItem(dk(k))}catch{}};
@@ -200,5 +197,7 @@ addEventListener('hashchange',()=>location.reload());
 let ret=null,wait=null;if(/(^#|&)state=/.test(location.hash)){ret=new URLSearchParams(location.hash.slice(1));history.replaceState(null,'',HOME);try{wait=JSON.parse(sessionStorage.getItem(KEY+'-estado'));sessionStorage.removeItem(KEY+'-estado')}catch{}}
 if(location.hash.length>1){try{S=unchip(location.hash.slice(1));V=true;document.body.classList.add('v');document.title=S.nombre||'Contacto'}catch{say('Este enlace está incompleto o dañado.')}}
 if(V)draw();else{try{const L=ids(),a=localStorage.getItem(KEY+'-activo');load(L.includes(a)?a:L[0]||KEY)}catch{}fill();navigator.storage?.persist?.().catch(()=>{});if(ret)back(ret,wait);else dopen()}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// Ya no es app instalable: quita lo que guardó la versión anterior, sin tocar los datos ni otras páginas del mismo dominio.
+navigator.serviceWorker?.getRegistrations().then(l=>l.filter(x=>x.scope===HOME).forEach(x=>x.unregister())).catch(()=>{});
+if('caches'in window)caches.keys().then(l=>l.filter(n=>n.startsWith('rubrica-contacto-')).forEach(n=>caches.delete(n))).catch(()=>{});
 }</script></body></html>
